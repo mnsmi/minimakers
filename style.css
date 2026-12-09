@@ -135,7 +135,7 @@ a{color:inherit}
   box-shadow:0 0 0 2px var(--dark);
 }
 
-/* Social-channel callout */
+
 .channels-banner-section{padding-top:27px}
 .channels-promo-card{
   position:relative;
@@ -174,7 +174,7 @@ a{color:inherit}
 .youtube-btn{background:#fff;color:#35433c;border:1px solid #dce9e1}
 .btn-channel svg{width:16px;height:16px}
 
-/* Search and catalog */
+
 .controls-section{margin:24px 0 26px}
 .filter-card{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -209,7 +209,7 @@ a{color:inherit}
 .section-header h2{margin:0;color:var(--ink);font-size:25px;line-height:1.2;letter-spacing:-.9px;font-weight:800}
 .section-header p{margin:6px 0 0;color:var(--muted);font-size:12px}
 
-/* Dynamic and fallback product cards */
+
 .products-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -302,7 +302,7 @@ a{color:inherit}
 .custom-request-banner .btn{width:auto;background:#34d399;color:#073b2a}
 .custom-request-banner .btn:hover{background:#6ee7b7}
 
-/* Footer */
+
 .site-footer{
   margin-top:0;padding:36px 0 28px;
   background:#10231c;color:#a9bdb2;
@@ -313,7 +313,7 @@ a{color:inherit}
 .site-footer a:hover{text-decoration:underline}
 .copyright{margin-top:8px;font-size:10px;opacity:.65}
 
-/* Cart drawer */
+
 #cart-overlay,.cart-overlay{
   position:fixed;inset:0;z-index:60;
   background:rgba(8,20,14,.48);
@@ -363,7 +363,7 @@ a{color:inherit}
 .cart-footer .btn{margin-top:10px}
 .cart-total,.cart-footer strong{color:#172b20}
 
-/* Checkout and status dialogs */
+
 .modal-overlay{
   position:fixed;inset:0;z-index:80;
   display:none;align-items:center;justify-content:center;
@@ -445,7 +445,7 @@ a{color:inherit}
 }
 .btn-whatsapp-full:hover{background:#0b7044}
 
-/* Other pages / forms using the shared stylesheet */
+
 .page-hero,.about-hero{padding:50px 0;background:linear-gradient(120deg,#14251f,#1b4030);color:#fff}
 .page-hero h1,.about-hero h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.5px}
 .page-content,.about-content{padding:38px 0 60px}
@@ -506,7 +506,7 @@ a{color:inherit}
   .social-link span{font-size:9px}
 }
 
-/* Compactere productkaarten */
+
 .products-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -551,7 +551,7 @@ a{color:inherit}
     padding: 10px;
 }
 
-/* Over ons pagina */
+
 .about-page {
     padding-top: 35px;
     padding-bottom: 70px;
@@ -580,7 +580,7 @@ a{color:inherit}
     z-index: 0;
 }
 
-/* Zachte donkere overlay zodat tekst leesbaar blijft */
+
 .about-hero::before {
     content: "";
     position: absolute;
@@ -787,14 +787,14 @@ a{color:inherit}
     margin-bottom: 8px;
 }
 
-/* Navigatie */
+
 .nav-btn.active {
     background: rgba(16, 185, 129, .2);
     border-color: rgba(110, 231, 183, .4);
     color: #a7f3d0;
 }
 
-/* Responsive */
+
 @media (max-width: 1000px) {
     .products-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
