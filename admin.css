@@ -1,25 +1,16 @@
-/* =========================================
-   Base & Reset
-========================================= */
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   background: #f4f8f5;
   color: #17231f;
   font: 15px/1.55 "DM Sans", sans-serif;
 }
-
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 a { color: inherit; text-decoration: none; }
 .muted { color: #718078; }
 .error { color: #b42318; font-size: 13px; }
-
-/* =========================================
-   Buttons & Form Fields
-========================================= */
 .btn {
   border: 0;
   border-radius: 10px;
@@ -55,10 +46,6 @@ input:focus, select:focus, textarea:focus {
   border-color: #10b981;
 }
 textarea { resize: vertical; }
-
-/* =========================================
-   Login Screen
-========================================= */
 #login-screen {
   min-height: 100vh;
   display: grid;
@@ -75,10 +62,6 @@ textarea { resize: vertical; }
 }
 .login-card h1 { margin-top: 0; }
 .login-card details summary { cursor: pointer; font-weight: 700; }
-
-/* =========================================
-   App Layout & Sidebar
-========================================= */
 #app { display: none; min-height: 100vh; grid-template-columns: 255px 1fr; }
 #app.ready { display: grid; }
 .sidebar {
@@ -114,10 +97,6 @@ textarea { resize: vertical; }
 .sidebar-footer { padding: 16px; border-top: 1px solid #ffffff20; }
 .user-chip span { display: block; font-size: 12px; overflow-wrap: anywhere; color: #8da99a; }
 .btn-logout { width: 100%; margin-top: 12px; background: #ffffff12; color: white; }
-
-/* =========================================
-   Main Content & Topbar
-========================================= */
 .main { min-width: 0; }
 .topbar {
   min-height: 78px;
@@ -134,10 +113,6 @@ textarea { resize: vertical; }
 }
 .topbar h1 { margin: 0; font-size: 21px; }
 .content { max-width: 1400px; padding: 28px; margin: auto; }
-
-/* =========================================
-   Panels, Quick Actions & KPIs
-========================================= */
 .panel {
   background: white;
   border: 1px solid #e5ece8;
@@ -179,10 +154,6 @@ textarea { resize: vertical; }
 .kpis > div { padding: 18px; border-right: 1px solid #e5ece8; }
 .kpis strong { display: block; font-size: 24px; }
 .kpis span { font-size: 12px; color: #718078; }
-
-/* =========================================
-   Tabs & Charts
-========================================= */
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .tabs button { padding: 7px 11px; border: 1px solid #e5ece8; background: white; border-radius: 8px; }
 .tabs button[aria-pressed="true"] { background: #10251d; color: white; }
@@ -195,10 +166,6 @@ textarea { resize: vertical; }
 .best-row { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr auto; align-items: center; gap: 12px; padding: 8px 0; }
 .track { height: 9px; background: #edf3ef; border-radius: 99px; overflow: hidden; }
 .fill { height: 100%; background: #10b981; border-radius: inherit; }
-
-/* =========================================
-   Reviews & Product Lists
-========================================= */
 .reviews-grid, .product-list { display: grid; gap: 11px; }
 .review-card, .product-row { border: 1px solid #e5ece8; border-radius: 12px; padding: 15px; }
 .review-card-top, .review-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -209,19 +176,11 @@ textarea { resize: vertical; }
 .product-row img { width: 65px; height: 60px; object-fit: contain; border-radius: 8px; background: #f2f5f3; }
 .product-row p { margin: 3px 0; overflow-wrap: anywhere; }
 .product-row .actions { display: flex; gap: 7px; flex-wrap: wrap; }
-
-/* =========================================
-   Product Editor & Settings
-========================================= */
 .editor-form { border: 1px solid #dce9e1; background: #f8fbf9; border-radius: 14px; padding: 18px; margin: 12px 0 20px; }
 .editor-form h3 { margin: 0 0 10px; }
 .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .editor-form .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 #productStatus, #downloadStatus, #reviewsStatus, #contactStatus, #firebaseStatus { overflow-wrap: anywhere; }
-
-/* =========================================
-   Responsive
-========================================= */
 .sidebar-overlay { display: none; }
 .menu-toggle { display: none; }
 @media (max-width: 850px) {
@@ -247,11 +206,6 @@ textarea { resize: vertical; }
   .kpis > div { padding: 12px; }
   .best-row { grid-template-columns: minmax(80px, 1fr) 1.2fr auto; gap: 7px; font-size: 12px; }
 }
-
-
-/* =========================================
-   Productstudio — MiniMakers
-========================================= */
 :root {
   --mm-ink: #17231f;
   --mm-muted: #718078;
@@ -435,4 +389,34 @@ body.modal-open { overflow:hidden; }
  .product-modal-footer > div { width:100%; }
  .product-modal-footer > div .btn { flex:1; }
  .preview-stage { padding:8px; }
+}
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 22px;
+    display: inline-flex;
+    line-height: 1;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.nav-item .material-icons {
+    font-size: 21px;
+}
+.quick .ico {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: #10b981;
+    margin-bottom: 10px;
+}
+.quick .ico .material-icons {
+    font-size: 30px;
 }
