@@ -424,8 +424,8 @@ body.modal-open { overflow:hidden; }
    MATERIAL ICONS
 ======================================== */
 
-.material-icons {
-    font-family: 'Material Icons' !important;
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
     font-weight: normal;
     font-style: normal;
     font-size: 24px;
