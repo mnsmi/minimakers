@@ -402,21 +402,38 @@ body.modal-open { overflow:hidden; }
     -webkit-font-feature-settings: 'liga';
     -webkit-font-smoothing: antialiased;
 }
+/* Sidebar navigatie */
 .nav-item {
     display: flex;
     align-items: center;
     gap: 12px;
+    font-size: 15px;
 }
+
 .nav-item .material-icons {
-    font-size: 21px;
+    font-size: 20px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
+
+/* Home quick grid */
 .quick .ico {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     color: #10b981;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
+
 .quick .ico .material-icons {
-    font-size: 30px;
+    font-size: 36px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
