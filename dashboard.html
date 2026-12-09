@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex">
     <title>Minimakers Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <link rel="icon" href="assets/icon.svg">
     <link rel="stylesheet" href="admin.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
@@ -212,94 +212,175 @@
                 </section>
                 <!-- PRODUCTBEHEER -->
                 <section id="v-producten" hidden>
-                    <div class="panel">
-                        <h2>1. Upload je webshopbestand</h2>
-                        <p class="muted">
-                            Kies de actuele <b>index.html</b> van je website.
-                            Na het laden verschijnt hieronder direct de producteditor.
-                            Je originele bestand wordt niet online aangepast.
-                        </p>
-                        <label class="btn btn-solid" for="htmlFile">
-                            📂 Kies index.html
-                        </label>
-                        <input
-                            id="htmlFile"
-                            type="file"
-                            accept=".html,text/html"
-                            style="position:absolute;left:-9999px"
-                        >
-                        <p id="productStatus" class="muted" role="status">
-                            Nog geen index.html geladen.
-                        </p>
+                    <div class="product-hero panel">
+                        <div>
+                            <span class="eyebrow">MINIMAKERS CATALOGUS</span>
+                            <h2>Productstudio</h2>
+                            <p class="muted">Beheer je webshopcatalogus, varianten en filamentkleuren op één plek.</p>
+                        </div>
+                        <div class="product-hero-actions">
+                            <span id="autosaveStatus" class="save-state"><i class="material-icons">cloud_done</i> Nog niet opgeslagen</span>
+                            <button id="backupBtn" class="btn btn-ghost" type="button"><i class="material-icons">backup</i> Back-up</button>
+                            <button id="restoreBtn" class="btn btn-ghost" type="button"><i class="material-icons">restore</i> Back-up terugzetten</button>
+                            <button id="restoreOriginalBtn" class="btn btn-ghost" type="button"><i class="material-icons">history</i> Origineel herstellen</button>
+                            <input id="backupFile" type="file" accept=".json,application/json" hidden>
+                        </div>
                     </div>
+
+                    <div class="panel upload-panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2><i class="material-icons">cloud_upload</i> Webshop inladen</h2>
+                                <p class="muted">Upload de actuele index.html. De originele HTML blijft ongewijzigd beschikbaar als herstelpunt.</p>
+                            </div>
+                            <label class="btn btn-primary" for="htmlFile"><i class="material-icons">folder_open</i> Kies index.html</label>
+                            <input id="htmlFile" type="file" accept=".html,text/html" hidden>
+                        </div>
+                        <label class="upload-dropzone" id="htmlDropzone" for="htmlFile">
+                            <i class="material-icons">upload_file</i>
+                            <strong>Sleep je index.html hierheen</strong>
+                            <span>of klik om een HTML-bestand te selecteren</span>
+                            <small id="uploadFileMeta">Nog geen bestand geladen</small>
+                        </label>
+                        <div class="analysis-summary" id="analysisSummary" hidden></div>
+                        <p id="productStatus" class="muted" role="status" aria-live="polite">Nog geen index.html geladen.</p>
+                    </div>
+
                     <div id="prodTools" hidden>
-                        <!-- Producteditor -->
+                        <div class="product-kpis" id="productKpis"></div>
+
                         <div class="panel">
-                            <div class="panel-head">
+                            <div class="product-toolbar">
                                 <div>
-                                    <h2>2. Producteditor</h2>
-                                    <p class="muted" id="productCount">
-                                        Producten beheren
-                                    </p>
+                                    <h2>Producten</h2>
+                                    <p class="muted" id="productCount">Producten beheren</p>
                                 </div>
-                                <button id="addProduct" class="btn btn-primary" type="button">
-                                    + Nieuw product
-                                </button>
+                                <div class="toolbar-actions">
+                                    <button id="undoProduct" class="btn btn-ghost" type="button" title="Ongedaan maken (Ctrl+Z)"><i class="material-icons">undo</i></button>
+                                    <button id="redoProduct" class="btn btn-ghost" type="button" title="Opnieuw (Ctrl+Shift+Z)"><i class="material-icons">redo</i></button>
+                                    <button id="addProduct" class="btn btn-primary" type="button"><i class="material-icons">add</i> Nieuw product</button>
+                                </div>
                             </div>
-                            <div id="productEditor" class="editor-form" hidden>
-                                <h3 id="editorTitle">
-                                    Product toevoegen
-                                </h3>
-                                <div class="row2">
-                                    <label class="field-label">
-                                        Productnaam
-                                        <input id="pName" required>
-                                    </label>
-                                    <label class="field-label">
-                                        Prijs (€)
-                                        <input id="pPrice" type="number" min="0" step="0.01" required>
-                                    </label>
+                            <div class="product-filters">
+                                <label class="product-search"><i class="material-icons">search</i><input id="productSearch" type="search" placeholder="Zoek op naam, ID, categorie of beschrijving…"></label>
+                                <select id="productFilter" aria-label="Filter producten">
+                                    <option value="all">Alle producten</option>
+                                    <option value="active">Actieve producten</option>
+                                    <option value="hidden">Verborgen producten</option>
+                                    <option value="no-image">Zonder afbeelding</option>
+                                    <option value="no-description">Zonder beschrijving</option>
+                                    <option value="variants">Met varianten</option>
+                                </select>
+                                <select id="categoryFilter" aria-label="Filter op categorie"><option value="all">Alle categorieën</option></select>
+                                <select id="productSort" aria-label="Sorteren">
+                                    <option value="order">Webshopvolgorde</option>
+                                    <option value="name">Naam A–Z</option>
+                                    <option value="price-asc">Prijs laag–hoog</option>
+                                    <option value="price-desc">Prijs hoog–laag</option>
+                                    <option value="category">Categorie</option>
+                                    <option value="modified">Laatst gewijzigd</option>
+                                </select>
+                                <div class="view-toggle" role="group" aria-label="Weergave">
+                                    <button type="button" class="active" data-product-view="table" aria-pressed="true" title="Tabel"><i class="material-icons">view_list</i></button>
+                                    <button type="button" data-product-view="cards" aria-pressed="false" title="Kaarten"><i class="material-icons">grid_view</i></button>
                                 </div>
-                                <div class="row2">
-                                    <label class="field-label">
-                                        Categorie
-                                        <input id="pCategory" placeholder="Bijv. Gadgets" required>
-                                    </label>
-                                    <label class="field-label">
-                                        Afbeeldingspad
-                                        <input id="pImage" placeholder="products/image.jpg" required>
-                                    </label>
-                                </div>
-                                <label class="field-label">
-                                    Beschrijving
-                                    <textarea id="pDescription" rows="4"></textarea>
-                                </label>
-                                <div class="actions">
-                                    <button id="saveProduct" class="btn btn-primary" type="button">
-                                        Opslaan
-                                    </button>
-                                    <button id="cancelProduct" class="btn btn-ghost" type="button">
-                                        Annuleren
-                                    </button>
-                                </div>
-                                <p class="muted">
-                                    Zet nieuwe afbeeldingen zelf in de map products/ met exact hetzelfde pad.
-                                </p>
                             </div>
-                            <div id="productsBody" class="product-list"></div>
+                            <div class="bulkbar" id="bulkBar" hidden>
+                                <strong><span id="selectedCount">0</span> geselecteerd</strong>
+                                <button type="button" class="btn btn-ghost" data-bulk="activate">Activeren</button>
+                                <button type="button" class="btn btn-ghost" data-bulk="hide">Verbergen</button>
+                                <select id="bulkCategory" aria-label="Categorie voor selectie"><option value="">Categorie wijzigen…</option></select>
+                                <button type="button" class="btn btn-ghost" data-bulk="category">Toepassen</button>
+                                <button type="button" class="btn btn-ghost" data-bulk="duplicate">Dupliceren</button>
+                                <button type="button" class="btn btn-danger" data-bulk="delete">Verwijderen</button>
+                                <button type="button" class="btn btn-ghost" id="clearSelection">Selectie wissen</button>
+                            </div>
+                            <div id="productsTableWrap" class="products-table-wrap">
+                                <table class="products-table">
+                                    <thead><tr><th><input id="selectAllProducts" type="checkbox" aria-label="Alles selecteren"></th><th>Afbeelding</th><th>Product</th><th>Categorie</th><th>Prijs</th><th>Varianten</th><th>Status</th><th>Acties</th></tr></thead>
+                                    <tbody id="productsBody"></tbody>
+                                </table>
+                            </div>
+                            <div id="productsCards" class="products-cards" hidden></div>
+                            <div id="productsEmpty" class="empty-state" hidden><i class="material-icons">inventory_2</i><strong>Geen producten gevonden</strong><span>Pas je zoekopdracht of filters aan.</span></div>
                         </div>
-                        <!-- Downloaden en publiceren -->
+
+                        <div class="product-management-grid">
+                            <div class="panel">
+                                <div class="panel-head"><div><h2>Categorieën</h2><p class="muted">Beheer de categorieën uit je webshop.</p></div><button id="addCategory" class="btn btn-ghost" type="button"><i class="material-icons">add</i> Toevoegen</button></div>
+                                <div id="categoryManager" class="manager-list"></div>
+                            </div>
+                            <div class="panel">
+                                <div class="panel-head"><div><h2>Filamentkleuren</h2><p class="muted">Kleuren die je in productvarianten kunt gebruiken.</p></div><button id="addFilament" class="btn btn-ghost" type="button"><i class="material-icons">add</i> Toevoegen</button></div>
+                                <div id="filamentManager" class="filament-list"></div>
+                            </div>
+                        </div>
+
                         <div class="panel">
-                            <h2>3. Download en publiceer</h2>
-                            <p class="muted">
-                                Download de aangepaste index.html en vervang daarmee het huidige bestand op je website.
-                                De overige websitebestanden blijven ongewijzigd.
-                            </p>
-                            <button id="dlBtn" class="btn btn-primary" type="button">
-                                ⬇ Download bijgewerkte index.html
-                            </button>
-                            <p id="downloadStatus" class="muted" role="status"></p>
+                            <div class="panel-head"><div><h2>Livevoorbeeld</h2><p class="muted">Veilige, statische preview van de huidige productkaart. Webshop-JavaScript wordt hierin niet uitgevoerd.</p></div><div class="preview-devices"><button type="button" data-preview-width="100%" class="active">Desktop</button><button type="button" data-preview-width="768px">Tablet</button><button type="button" data-preview-width="390px">Mobiel</button></div></div>
+                            <div class="preview-stage"><iframe id="productPreview" title="Veilige productpreview" sandbox="" referrerpolicy="no-referrer"></iframe></div>
                         </div>
+
+                        <div class="panel export-panel">
+                            <div><h2>Webshop exporteren</h2><p class="muted">Download een complete ZIP met de bijgewerkte index.html en alle afbeeldingen die je in deze sessie hebt toegevoegd.</p><p id="downloadStatus" class="muted" role="status"></p></div>
+                            <div class="export-actions"><button id="downloadHtmlBtn" class="btn btn-ghost" type="button"><i class="material-icons">description</i> Alleen index.html</button><button id="dlBtn" class="btn btn-primary" type="button"><i class="material-icons">archive</i> Download bijgewerkte webshop (.zip)</button></div>
+                        </div>
+                    </div>
+
+                    <div id="productModal" class="product-modal" hidden>
+                        <div class="product-modal-backdrop" data-close-editor></div>
+                        <section class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+                            <header class="product-modal-header"><div><span class="eyebrow">PRODUCTSTUDIO</span><h2 id="editorTitle">Nieuw product</h2><p id="editorSubtitle" class="muted">Productgegevens en webshopweergave</p></div><button type="button" class="icon-button" data-close-editor aria-label="Sluiten"><i class="material-icons">close</i></button></header>
+                            <nav class="editor-tabs" aria-label="Productonderdelen">
+                                <button type="button" class="active" data-editor-tab="general">Algemeen</button>
+                                <button type="button" data-editor-tab="images">Afbeeldingen</button>
+                                <button type="button" data-editor-tab="variants">Varianten</button>
+                                <button type="button" data-editor-tab="display">Weergave</button>
+                            </nav>
+                            <div class="editor-content">
+                                <section data-editor-panel="general" class="editor-panel active">
+                                    <div class="editor-grid">
+                                        <label class="field-label">Productnaam<input id="pName" required maxlength="120"></label>
+                                        <label class="field-label">Product-ID<input id="pId" required maxlength="40"></label>
+                                        <label class="field-label">Verkoopprijs (€)<input id="pPrice" type="number" min="0" step="0.01" required></label>
+                                        <label class="field-label">Prijsweergave (optioneel)<input id="pPriceLabel" placeholder="Bijv. 3 voor € 2,00"></label>
+                                        <label class="field-label">Vergelijkingsprijs (€)<input id="pComparePrice" type="number" min="0" step="0.01" placeholder="Optioneel"></label>
+                                        <label class="field-label">Categorie<input id="pCategory" list="categorySuggestions" required><datalist id="categorySuggestions"></datalist></label>
+                                        <label class="field-label">Productvolgorde<input id="pOrder" type="number" step="1"></label>
+                                        <label class="field-label editor-full">Korte beschrijving<input id="pShortDescription" maxlength="180" placeholder="Korte omschrijving voor de productkaart"></label>
+                                        <label class="field-label editor-full">Beschrijving<textarea id="pDescription" rows="5"></textarea></label>
+                                        <label class="field-label">Productbadge<input id="pBadge" placeholder="Bijv. Nieuw, Populair"></label>
+                                    </div>
+                                </section>
+                                <section data-editor-panel="images" class="editor-panel">
+                                    <div class="image-upload-box"><i class="material-icons">add_photo_alternate</i><strong>Productafbeeldingen toevoegen</strong><span>JPG, JPEG, PNG, WebP en SVG (SVG wordt als afbeelding opgeslagen, niet uitgevoerd).</span><label class="btn btn-primary" for="productImagesInput">Afbeeldingen kiezen</label><input id="productImagesInput" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" multiple hidden></div>
+                                    <div id="imageManager" class="image-manager"></div><p class="muted">De eerste afbeelding wordt op de huidige webshopkaart getoond. Extra afbeeldingen en hun bestanden worden in de editor/back-up bewaard; een galerijweergave bestaat nog niet in de aangeleverde webshop.</p>
+                                    <label class="field-label">Pad hoofdafbeelding<input id="pImage" placeholder="products/afbeelding.jpg"></label>
+                                </section>
+                                <section data-editor-panel="variants" class="editor-panel">
+                                    <div class="panel-head"><div><h3>Variantgroepen</h3><p class="muted">Bestaande kleurkeuzes worden automatisch overgenomen. De gegenereerde selecties gebruiken de bestaande webshopstructuur.</p></div><button id="addVariantGroup" type="button" class="btn btn-ghost"><i class="material-icons">add</i> Variantgroep</button></div>
+                                    <div id="variantGroups" class="variant-groups"></div>
+                                </section>
+                                <section data-editor-panel="display" class="editor-panel">
+                                    <div class="settings-list">
+                                        <label><span><b>Product zichtbaar</b><small>Verborgen producten krijgen het HTML-attribuut hidden.</small></span><input id="pActive" type="checkbox" checked></label>
+                                        <label><span><b>Uitgelicht</b><small>Markeer als uitgelicht (data-attribuut voor toekomstig gebruik).</small></span><input id="pFeatured" type="checkbox"></label>
+                                        <label><span><b>Nieuw-label</b><small>Toont een badge op de productkaart.</small></span><input id="pNew" type="checkbox"></label>
+                                        <label><span><b>Populair-label</b><small>Toont een badge op de productkaart.</small></span><input id="pPopular" type="checkbox"></label>
+                                        <label><span><b>Uitverkocht</b><small>Voegt een statusattribuut toe; winkelmandgedrag wordt niet gewijzigd.</small></span><input id="pSoldOut" type="checkbox"></label>
+                                    </div>
+                                </section>
+                            </div>
+                            <footer class="product-modal-footer"><span id="editorValidation" class="muted" role="status"></span><div><button id="cancelProduct" class="btn btn-ghost" type="button">Annuleren</button><button id="saveProduct" class="btn btn-primary" type="button"><i class="material-icons">save</i> Product opslaan</button></div></footer>
+                        </section>
+                    </div>
+                    <div id="managerModal" class="product-modal" hidden>
+                        <div class="product-modal-backdrop" data-close-manager></div>
+                        <section class="manager-dialog" role="dialog" aria-modal="true" aria-labelledby="managerModalTitle">
+                            <header class="product-modal-header"><h2 id="managerModalTitle">Beheren</h2><button type="button" class="icon-button" data-close-manager aria-label="Sluiten"><i class="material-icons">close</i></button></header>
+                            <div id="managerModalBody" class="manager-modal-body"></div>
+                            <footer class="product-modal-footer"><button id="saveManagerItem" type="button" class="btn btn-primary">Opslaan</button></footer>
+                        </section>
                     </div>
                 </section>
                 <section id="v-contact" hidden>
@@ -350,6 +431,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <!-- Eigen scripts -->
     <script src="firebase-config.js"></script>
     <script src="dashboard.js"></script>
