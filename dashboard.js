@@ -20,8 +20,8 @@ function downloadFirebaseConfig(){
  if($('#firebaseStatus'))$('#firebaseStatus').textContent=message;
  if($('#loginError'))$('#loginError').textContent=message;
 }
-$('#downloadFirebase').addEventListener('click',downloadFirebaseConfig);
-$('#downloadFirebaseLogin').addEventListener('click',downloadFirebaseConfig);
+$('#downloadFirebase')?.addEventListener('click', downloadFirebaseConfig);
+$('#downloadFirebaseLogin')?.addEventListener('click', downloadFirebaseConfig);
 // Original CSV analysis logic from the supplied dashboard, retained.
 /* ========== CSV / DASHBOARD LOGIC (preserved) ========== */
 const P = { dag: { n: 30, text: '30 dagen' }, week: { n: 12, text: '12 weken' }, maand: { n: 12, text: '12 maanden' }, jaar: { n: 5, text: '5 jaar' } };
