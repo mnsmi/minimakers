@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimakers | Premium 3D Prints</title>
+    <link rel="icon" type="image/svg" href="assets/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Mededelingenbalk bovenaan -->
+    <div id="announcement-bar">
+        <p>🚚 Verzending vanaf € 3,95 (afhankelijk van grootte) • <span class="highlight-local">Eigen bezorging</span> in IJmuiden, Driehuis, Velserbroek & Santpoort-Noord!</p>
+    </div>
+
+    <!-- Header & Socials Bar -->
+    <header class="site-header">
+        <div class="top-bar">
+            <div class="top-socials">
+                <a href="https://whatsapp.com/channel/0029VbBbe716rsQy2q04rj1b" target="_blank" rel="noopener" class="social-link whatsapp">
+                    <svg width="16" height="16" viewBox="0 0 360 362" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M307.546 52.566C273.709 18.685 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847s2.983-4.486 4.478-7.469c1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155s-7.839 1.118-11.947 5.604-15.677 15.324-15.677 37.361 16.047 43.344 18.29 46.335 31.585 48.225 76.51 67.632c10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298s3.73-19.433 2.613-21.298-4.108-2.991-8.586-5.234z"
+                        fill="currentColor"/></svg>
+                    <span>WhatsApp Kanaal</span>
+                </a>
+                <a href="https://youtube.com/@minimakers3d123?si=Cys41rAasxSt8Ieu" target="_blank" rel="noopener" class="social-link youtube">
+                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="20" height="16" viewBox="0 0 234.667 165.333"><path d="M700 358.313v523.375l460-261.7zm1023.22 688.057c-20.24 76.22-79.88 136.24-155.6 156.61C1430.37 1240 880 1240 880 1240s-550.367 0-687.621-37.02c-75.723-20.37-135.363-80.39-155.602-156.61C0 908.227 0 620 0 620s0-288.223 36.777-426.371C57.016 117.41 116.656 57.391 192.38 37.012 329.633 0 880 0 880 0s550.37 0 687.62 37.012c75.72 20.379 135.36 80.398 155.6 156.617C1760 331.777 1760 620 1760 620s0 288.227-36.78 426.37" style="fill:currentColor;fill-opacity:1;fill-rule:nonzero;stroke:none" transform="matrix(.13333 0 0 -.13333 0 165.333)"/></svg>
+                    <span>YouTube Kanaal</span>
+                </a>
+                <a href="mailto:minimakers3dprint@gmail.com" class="social-link email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span>E-mail</span>
+                </a>
+            </div>
+        </div>
+        <div class="header-main container">
+            <div class="brand-container">
+                <h1 class="brand-title">Minimakers</h1>
+                <p class="brand-subtitle">Uw 3D-geprinte spullen voor een lage prijs</p>
+            </div>
+            
+            <div class="header-actions">
+                <nav class="header-nav-links">
+                    <a href="over-ons.html" class="nav-btn">Over ons</a>
+                </nav>
+                
+                <button id="open-cart-btn" class="cart-trigger-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-text">Winkelmand</span>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- WhatsApp & YouTube Promotie Banner -->
+    <section class="channels-banner-section container">
+        <div class="channels-promo-card">
+            <div class="channels-text">
+                <h3>📢 Blijf op de hoogte van nieuwe 3D-prints!</h3>
+                <p>Word lid van ons WhatsApp-kanaal voor exclusieve updates, nieuwe producten en sneak peeks!</p>
+            </div>
+            <div class="channels-buttons">
+                <a href="https://whatsapp.com/channel/0029VbBbe716rsQy2q04rj1b" target="_blank" rel="noopener" class="btn-channel whatsapp-glow">
+                    <svg width="16" height="16" viewBox="0 0 360 362" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M307.546 52.566C273.709 18.685 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847s2.983-4.486 4.478-7.469c1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155s-7.839 1.118-11.947 5.604-15.677 15.324-15.677 37.361 16.047 43.344 18.29 46.335 31.585 48.225 76.51 67.632c10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298s3.73-19.433 2.613-21.298-4.108-2.991-8.586-5.234z" fill="#fff"/></svg>
+                    Volg het WhatsApp-kanaal
+                </a>
+                <a href="https://youtube.com/@minimakers3d123?si=Cys41rAasxSt8Ieu" target="_blank" rel="noopener" class="btn-channel youtube-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="20" height="16" viewBox="0 0 234.667 165.333"><path d="M700 358.313v523.375l460-261.7zm1023.22 688.057c-20.24 76.22-79.88 136.24-155.6 156.61C1430.37 1240 880 1240 880 1240s-550.367 0-687.621-37.02c-75.723-20.37-135.363-80.39-155.602-156.61C0 908.227 0 620 0 620s0-288.223 36.777-426.371C57.016 117.41 116.656 57.391 192.38 37.012 329.633 0 880 0 880 0s550.37 0 687.62 37.012c75.72 20.379 135.36 80.398 155.6 156.617C1760 331.777 1760 620 1760 620s0 288.227-36.78 426.37" style="fill:currentColor;fill-opacity:1;fill-rule:nonzero;stroke:none" transform="matrix(.13333 0 0 -.13333 0 165.333)"/></svg>                    YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zoekbalk & Filter Hero Section -->
+    <section class="controls-section">
+        <div class="container">
+            <div class="filter-card">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Zoek een 3D-print...">
+                </div>
+                
+                <div class="select-wrapper">
+                    <select id="category-select">
+                        <option value="alle">Alle categorieën</option>
+                        <option value="Feestdagen">Feestdagen</option>
+                        <option value="fidgets">Fidgets & Toys</option>
+                        <option value="gadgets">Gadgets</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Producten Overzicht -->
+    <main class="main-content container">
+        <div class="section-header">
+            <h2>Onze Collectie</h2>
+        </div>
+        
+        <div class="products-grid">
+
+            <!-- CATEGORIE: FEESTDAGEN (BOVENAAN) -->
+            <div class="category-header">
+                <h2>🎄 Feestdagen</h2>
+                <div class="category-line"></div>
+            </div>
+
+            <!-- 1. Kerstschaal -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/kerstbak.jpg" alt="Kerstschaal" class="product-image">
+                    <span class="badge" style="top: 10px; left: 10px; right: auto; font-size: 0.72rem; padding: 3px 7px;">NEW</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Kerstschaal</h3>
+                    <div class="price-tag">€5,00</div>
+                    <p class="product-description">Breng meteen kerstsfeer op tafel met dit schattige kerstbakje vol kerstbomen, een huisje, cadeautjes en een zuurstok. Ideaal voor snoepjes en chocolaatjes! <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="40" data-name="Kerstschaal" data-price="5.00" data-image="products/kerstbak.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 2. Christmas Dinner Set -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/bestek.jpg" alt="Christmas Dinner Set" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Christmas Dinner Set</h3>
+                    <div class="price-tag">€2,00</div>
+                    <p class="product-description">Je krijgt ze allebei: de servetring en het bestekhoudertje! <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="39" data-name="Christmas Dinner Set" data-price="2.00" data-image="products/bestek.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 3. Christmas Hexagon -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/fidgetkerst.jpg" alt="Christmas Hexagon" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Christmas Hexagon</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Kerst-editie van de populaire hexagon fidget. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="33" data-name="Christmas Hexagon" data-price="1.50" data-image="products/fidgetkerst.jpg">In winkelmand</button>
+                </div>
+            </article>
+            
+            <!-- 4. Christmas Tree -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/kerstboom.jpg" alt="Christmas Tree" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Christmas Tree</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Prachtige 3D-geprinte kerstboom voor op tafel of in de kast. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="34" data-name="Christmas Tree" data-price="2.50" data-image="products/kerstboom.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 5. Slinky Christmas Fidget -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/slinky.jpg" alt="Slinky Christmas Fidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Slinky Christmas Fidget</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Flexibele kerst-slinky waar je heerlijk mee kunt bewegen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="35" data-name="Slinky Christmas Fidget" data-price="2.50" data-image="products/slinky.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 6. Snowflake Spinner -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/snow.jpg" alt="Snowflake Spinner" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Snowflake Spinner</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Sneeuwvlok vormige spinner voor de winterdagen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="36" data-name="Snowflake Spinner" data-price="2.50" data-image="products/snow.jpg">In winkelmand</button>
+                </div>
+            </article>
+            
+            <!-- 7. Hexagon Christmas Tree -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/tree.jpg" alt=" Hexagon Christmas Tree" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Hexagon Christmas Tree</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Unieke kerstboom opgebouwd uit zeshoekige patronen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="37" data-name="Hexagon Christmas Tree" data-price="2.50" data-image="products/tree.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 8. Kerstbal -->
+            <article class="product-card" data-category="Feestdagen">
+                <div class="card-image-wrapper">
+                    <img src="products/kerstbal.jpg" alt=" Kerstbal" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Kerstbal</h3>
+                    <div class="price-tag">3 voor €2,00</div>
+                    <p class="product-description">Lichtgewicht onbreekbare 3D-geprinte kerstbal voor in de boom. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="38" data-name="Kerstbal" data-price="2.00" data-image="products/kerstbal.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+
+            <!-- CATEGORIE: FIDGETS -->
+            <div class="category-header">
+                <h2>🧩 Fidgets</h2>
+                <div class="category-line"></div>
+            </div>
+            
+            <!-- 1. Multiclicker -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/multiclicker.jpg" alt="Multiclicker" class="product-image">
+                    <span class="badge">Populair</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Multiclicker</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Heerlijke fidget switch met een bevredigende klik. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="1" data-name="Multiclicker" data-price="2.50" data-image="products/mmm.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 2. Bobatea Switch -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/bobatea.jpg" alt="Bobatea Switch" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Bobatea Switch</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Leuke boba-thee vormige fidget switch voor onderweg. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="2" data-name="Bobatea Switch" data-price="2.50" data-image="products/bobatea.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 3. Schakelfidget -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/schakel.jpg" alt="Schakelfidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Schakelfidget</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Handige schakelaar fidget met een fijne weerstand. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="3" data-name="Schakelfidget" data-price="2.50" data-image="products/schakel.jpg">In winkelmand</button>
+                </div>
+            </article>
+           
+            <!-- 4. Joy Fidget -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/joy.jpg" alt="Joy Fidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Joy Fidget</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Compacte fidget toy in twee kleuren te personaliseren. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>1. Hoofdkleur:</label>
+                            <select class="select-box" data-color-label="Hoofdkleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                        <div class="color-select">
+                            <label>2. Accentkleur:</label>
+                            <select class="select-box" data-color-label="Accentkleur">
+                                <option value="Wit">Wit</option><option value="Zwart">Zwart</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="4" data-name="Joy Fidget" data-price="1.50" data-image="products/joy.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 5. Spiraal Fidget -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/spiraal.jpg" alt="Spiraal Fidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Spiraal Fidget</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Unieke draaibare spiraal die lekker in de hand ligt. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>1. Hoofdkleur:</label>
+                            <select class="select-box" data-color-label="Hoofdkleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                        <div class="color-select">
+                            <label>2. Accentkleur:</label>
+                            <select class="select-box" data-color-label="Accentkleur">
+                                <option value="Wit">Wit</option><option value="Zwart">Zwart</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="5" data-name="Spiraal Fidget" data-price="2.50" data-image="products/spiraal.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 6. Hexagon Fidget -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/hexagon.jpg" alt="Hexagon Fidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Hexagon Fidget</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Zeshoekige fidget om eindeloos mee te spelen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="6" data-name="Hexagon Fidget" data-price="2.50" data-image="products/hexagon.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 7. Vlieginator -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/vlieginator.jpg" alt="Vlieginator" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Vlieginator</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Stoere draaiende fidget met een uniek ontwerp. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="7" data-name="Vlieginator" data-price="2.50" data-image="products/vlieginator.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 8. Infinity Cube -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/cube.jpg" alt="Infinity Cube" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Infinity Cube</h3>
+                    <div class="price-tag">€2,00</div>
+                    <p class="product-description">Klassieke oneindig omklapbare kubus voor ultieme ontspanning. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="8" data-name="Infinity Cube" data-price="2.00" data-image="products/cube.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 9. Infinity Ball -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/ball.jpg" alt="Infinity Ball" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Infinity Ball</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Vloeiend draaiende bal met een rustgevende werking. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="9" data-name="Infinity Ball" data-price="2.50" data-image="products/ball.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 10. Gyro Ring -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/gyro.jpg" alt="Gyro Ring" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Gyro Ring</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Soepel draaiende ring om fijn mee te friemelen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="10" data-name="Gyro Ring" data-price="1.50" data-image="products/gyro.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 11. Pop Up Fidget -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/pop.jpg" alt="Pop Up Fidget" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Pop Up Fidget</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Interactieve pop-up fidget met een verslavend effect. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="11" data-name="Pop Up Fidget" data-price="1.50" data-image="products/pop.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 12. Toggle Switch -->
+            <article class="product-card" data-category="fidgets">
+                <div class="card-image-wrapper">
+                    <img src="products/toggle.jpg" alt="Toggle Switch" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Toggle Switch</h3>
+                    <div class="price-tag">€1,00</div>
+                    <p class="product-description">Eenvoudige maar zeer verslavende schakelaar. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="12" data-name="Toggle Switch" data-price="1.00" data-image="products/toggle.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+
+            <!-- CATEGORIE: GADGETS -->
+            <div class="category-header">
+                <h2>⚙️ Gadgets</h2>
+                <div class="category-line"></div>
+            </div>
+
+            <!-- Pistache Bowl -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/pistachio.jpg" alt="Pistache Bowl" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Pistache Bowl</h3>
+                    <div class="price-tag">€10,00</div>
+                    <p class="product-description">Handige schaal met een apart vakje voor al je nootjes en doppen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>1. Hoofdkleur:</label>
+                            <select class="select-box" data-color-label="Hoofdkleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                        <div class="color-select">
+                            <label>2. Accentkleur:</label>
+                            <select class="select-box" data-color-label="Accentkleur">
+                                <option value="Wit">Wit</option><option value="Zwart">Zwart</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="13" data-name="Pistache Bowl" data-price="10.00" data-image="products/pistachio.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Toothpaste Squeezer -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/squeezer.jpg" alt="Toothpaste Squeezer" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Toothpaste Squeezer</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Haal moeiteloos elke druppel tandpasta uit de tube. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="14" data-name="Toothpaste Squeezer" data-price="1.50" data-image="products/squeezer.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Phone Holder -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/phone.jpg" alt="Phone Holder" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Phone Holder</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Stevige en handige telefoonstandaard voor op je bureau. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="15" data-name="Phone Holder" data-price="1.50" data-image="products/phone.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Can Opener -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/can.jpg" alt="Can Opener" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Can Opener</h3>
+                    <div class="price-tag">€1,00</div>
+                    <p class="product-description">Open blikjes zonder pijn aan je nagels te krijgen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="16" data-name="Can Opener" data-price="1.00" data-image="products/can.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Balloon Helper -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/balloon.jpg" alt="Balloon Helper" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Balloon Helper</h3>
+                    <div class="price-tag">€1,00</div>
+                    <p class="product-description">Knoop ballonnen snel en pijnloos dicht. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="17" data-name="Balloon Helper" data-price="1.00" data-image="products/balloon.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Card Holder -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/card.jpg" alt="Card Holder" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Card Holder</h3>
+                    <div class="price-tag">€3,00</div>
+                    <p class="product-description">Stijlvolle houder voor al je pasjes of visitekaartjes. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="18" data-name="Card Holder" data-price="3.00" data-image="products/card.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Chopstick Helper -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/chopstick.jpg" alt="Chopstick Helper" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Chopstick Helper</h3>
+                    <div class="price-tag">€1,50</div>
+                    <p class="product-description">Eenvoudig leren eten met eetstokjes. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="19" data-name="Chopstick Helper" data-price="1.50" data-image="products/chopstick.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Fruit Washer -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/fruit.jpg" alt="Fruit Washer" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Fruit Washer</h3>
+                    <div class="price-tag">€7,50</div>
+                    <p class="product-description">Handig systeem om je fruit grondig te wassen en te laten uitlekken. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="20" data-name="Fruit Washer" data-price="7.50" data-image="products/fruit.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Egg Seperator -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/egg.jpg" alt="Egg Seperator" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Egg Seperator</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Scheid eigeel en eiwit snel en netjes. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="21" data-name="Egg Seperator" data-price="2.50" data-image="products/egg.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Key Organizer -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/key.jpg" alt="Key Organizer" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Key Organizer</h3>
+                    <div class="price-tag">€10,00</div>
+                    <p class="product-description">Houd al je sleutels netjes opgeborgen zonder gerammel. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="22" data-name="Key Organizer" data-price="10.00" data-image="products/key.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Pringles Tray -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/pringles.jpg" alt="Pringles Tray" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Pringles Tray</h3>
+                    <div class="price-tag">€5,00</div>
+                    <p class="product-description">Handige houder zodat je nooit meer met je hand vastzit in de Pringles-bus. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="23" data-name="Pringles Tray" data-price="5.00" data-image="products/pringles.jpg">In winkelmand</button>
+                </div>
+            </article>
+            
+            <!-- Charge Shelf -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/shelf.jpg" alt="Charge Shelf" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Charge Shelf</h3>
+                    <div class="price-tag">€2,50</div>
+                    <p class="product-description">Klein wandplankje speciaal ontworpen rondom je stopcontact tijdens het opladen. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="24" data-name="Charge Shelf" data-price="2.50" data-image="products/shelf.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- Toilet Paper Holder -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/toilet.jpg" alt="Toilet Paper Holder" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">Toilet Paper Holder</h3>
+                    <div class="price-tag">€5,00</div>
+                    <p class="product-description">Handige en strakke wc-rolhouder. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="25" data-name="Toilet Paper Holder" data-price="5.00" data-image="products/toilet.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+            <!-- 2 in 1 Organizer -->
+            <article class="product-card" data-category="gadgets">
+                <div class="card-image-wrapper">
+                    <img src="products/watten.jpg" alt="2 in 1 Organizer" class="product-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="product-title">2 in 1 Organizer</h3>
+                    <div class="price-tag">€5,00</div>
+                    <p class="product-description">Dubbele dispenser voor wattenstaafjes en wattenschijfjes. <span class="eco-tag">🌱 Gemaakt van milieuvriendelijk PLA.</span></p>
+                    <div class="color-select-group">
+                        <div class="color-select">
+                            <label>Kies kleur filament:</label>
+                            <select class="select-box" data-color-label="Kleur">
+                                <option value="Zwart">Zwart</option><option value="Wit">Wit</option><option value="Rood">Rood</option><option value="Lichtgroen">Lichtgroen</option><option value="Oranje">Oranje</option><option value="Donkerblauw">Donkerblauw</option><option value="Lichtblauw">Lichtblauw</option><option value="Grijs">Grijs</option><option value="Bruin">Bruin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn add-to-cart-btn" data-id="26" data-name="2 in 1 Organizer" data-price="5.00" data-image="products/watten.jpg">In winkelmand</button>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- OPAFALLENDE ACTIEBALK: Eigen ontwerp aanvragen -->
+    <section class="custom-request-banner">
+        <div class="container custom-banner-content">
+            <div class="custom-banner-text">
+                <h2>🎨 Heb je een eigen 3D-print idee of ontwerp?</h2>
+                <p>Laat het ons weten! Wij printen jouw idee op maat in de gewenste kleur en afmeting.</p>
+            </div>
+            <a href="eigen-ontwerp.html" class="nav-btn">Vraag eigen ontwerp aan &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>Vragen of maatwerk? Mail naar <a href="mailto:minimakers3dprint@gmail.com">minimakers3dprint@gmail.com</a></p>
+            <p class="copyright">&copy; 2026 Minimakers. Alle rechten voorbehouden.</p>
+        </div>
+    </footer>
+
+    <!-- Slide-out Winkelmand -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Jouw Winkelmand</h2>
+            <button id="close-cart-btn" class="close-cart-btn">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items-container">
+            <p class="empty-cart-msg">Je winkelmand is nog leeg.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Totaal:</span>
+                <span id="cart-total-price">€0,00</span>
+            </div>
+            <button id="checkout-btn" class="btn checkout-btn">Afrekenen</button>
+        </div>
+    </div>
+
+    <!-- POP-UP 1 -->
+    <div id="choice-modal" class="modal-overlay">
+        <div class="modal-card text-center">
+            <button id="close-choice-btn" class="close-modal-btn">&times;</button>
+            <div class="added-icon">✓</div>
+            <h3>Toegevoegd aan winkelmand!</h3>
+            <p>Wat wil je nu doen?</p>
+            <div class="modal-actions-row">
+                <button id="continue-shopping-btn" class="btn btn-secondary">Verder winkelen</button>
+                <button id="go-to-checkout-btn" class="btn btn-primary">Direct bestellen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP 2 -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-card modal-large">
+            <button id="close-modal-btn" class="close-modal-btn">&times;</button>
+            
+            <div id="checkout-step-1" class="checkout-step active">
+                <h3>Controleer je bestelling</h3>
+                <p>Controleer en wijzig hier je gekozen artikelen voordat je je gegevens invult.</p>
+                <div id="checkout-review-items" class="review-items-list"></div>
+
+                <!-- Kortingscode Veld -->
+                <div class="coupon-wrapper">
+                    <input type="text" id="coupon-input" placeholder="Kortingscode" style="text-transform: uppercase;">
+                    <button type="button" id="apply-coupon-btn" class="btn btn-secondary">Toepassen</button>
+                </div>
+                <p id="coupon-message" class="coupon-message"></p>
+
+                <div class="review-total-box">
+                    <span>Totaalbedrag:</span>
+                    <strong id="review-total-price">€0,00</strong>
+                </div>
+                <div class="modal-actions-row">
+                    <button id="back-to-shop-btn" class="btn btn-secondary">Verder winkelen</button>
+                    <button id="proceed-to-step-2-btn" class="btn btn-primary">Volgende: Gegevens invullen &rarr;</button>
+                </div>
+            </div>
+            <div id="checkout-step-2" class="checkout-step">
+                <button id="back-to-step-1-btn" class="back-link">&larr; Terug naar overzicht</button>
+                <h3>Gegevens invullen</h3>
+                <p>Kies eerst hoe je benaderd wilt worden voor de bestelling en het betaalverzoek.</p>
+                <form id="order-form" action="https://api.sheetmonkey.io/form/hivoKphDtEn4cWJfndjEiS" method="POST" class="order-form">
+                    <div class="form-group">
+                        <label for="customer-name">Naam *</label>
+                        <input type="text" id="customer-name" name="Naam" required placeholder="Jouw volledige naam">
+                    </div>
+                    <div class="form-group">
+                        <label>Hoe wil je benaderd worden? *</label>
+                        <div class="contact-method-toggle">
+                            <label class="toggle-option active" id="option-whatsapp">
+                                <input type="radio" name="Contactmethode" value="WhatsApp" checked>
+                                Via WhatsApp
+                            </label>
+                            <label class="toggle-option" id="option-email">
+                                <input type="radio" name="Contactmethode" value="E-mail">
+                                Via E-mail
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="contact-input-label" for="customer-contact">Telefoonnummer (WhatsApp) *</label>
+                        <input type="tel" id="customer-contact" name="Contactgegevens" required placeholder="06 12345678">
+                    </div>
+                    <input type="hidden" id="cart-details-input" name="Bestelling">
+                    <button type="submit" id="submit-order-btn" class="btn submit-order-btn">Verstuur Bestelling</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP 3 -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-card text-center">
+            <div class="success-icon-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h3>Bedankt voor je bestelling!</h3>
+            <p id="success-message-text">Zodra we bezig zijn met je bestelling, sturen we je een berichtje met een betaalverzoek.</p>
+            
+            <div class="success-whatsapp-box">
+                <p><strong>Wil je geen updates missen?</strong> Volg ons direct op WhatsApp:</p>
+                <a href="https://whatsapp.com/channel/0029VbBbe716rsQy2q04rj1b" target="_blank" rel="noopener" class="btn btn-whatsapp-full">
+                    📱 Neem een kijkje op ons WhatsApp-kanaal
+                </a>
+            </div>
+
+            <button id="finish-order-btn" class="btn btn-primary" style="margin-top: 15px;">Terug naar de webshop</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin/config.js"></script>
+    <script src="catalog.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

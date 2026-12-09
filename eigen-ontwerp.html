@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eigen Ontwerp Aanvragen | Minimakers</title>
+    <link rel="icon" type="image/png" href="assets/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Mededelingenbalk bovenaan -->
+    <div id="announcement-bar">
+        <p>🚚 Verzending vanaf € 3,95 • <span class="highlight-local">Eigen bezorging</span> in IJmuiden, Driehuis, Velserbroek & Santpoort-Noord!</p>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-main container">
+            <div class="brand-container">
+                <a href="index.html" style="text-decoration: none;"><h1 class="brand-title">Minimakers</h1></a>
+                <p class="brand-subtitle">Uw 3D-geprinte spullen voor een lage prijs</p>
+            </div>
+            <div class="header-actions">
+                <nav class="header-nav-links">
+                    <a href="index.html" class="nav-btn">&larr; Terug naar de webshop</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Formulier Sectie -->
+    <main class="main-content container" style="max-width: 700px; margin-top: 40px; margin-bottom: 60px;">
+        <div style="background: white; padding: 35px; border-radius: var(--radius); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h2 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--bg-dark);">🎨 Vraag jouw eigen 3D-print aan</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Heb je een idee of een handig hulpmiddel gezien dat je graag geprint wilt hebben? Vul je wensen hieronder in en voeg het toe aan je winkelmand. Je kunt dan eventueel ook nog andere producten uit de webshop erbij bestellen!</p>
+
+            <form id="custom-request-form" style="display: flex; flex-direction: column; gap: 18px;">
+                <div class="form-group">
+                    <label for="custom-desc">Beschrijving van je idee *</label>
+                    <textarea id="custom-desc" required rows="4" placeholder="Wat wil je laten printen? Waar ga je het voor gebruiken?" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none;"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="custom-dim">Gewenste afmetingen</label>
+                        <input type="text" id="custom-dim" placeholder="Bijv. 10 x 5 cm">
+                    </div>
+                    <div class="form-group">
+                        <label for="custom-color">Gewenste kleur</label>
+                        <select id="custom-color" class="select-box" style="background: white;">
+                            <option value="Zwart">Zwart</option>
+                            <option value="Wit">Wit</option>
+                            <option value="Rood">Rood</option>
+                            <option value="Lichtgroen">Lichtgroen</option>
+                            <option value="Oranje">Oranje</option>
+                            <option value="Donkerblauw">Donkerblauw</option>
+                            <option value="Lichtblauw">Lichtblauw</option>
+                            <option value="Grijs">Grijs</option>
+                            <option value="Bruin">Bruin</option>
+                            <option value="Anders / Meerkleur">Anders (in overleg)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custom-link">Link naar voorbeeld of ontwerp (optioneel)</label>
+                    <input type="text" id="custom-link" placeholder="Bijv. Google Drive of WeTransfer link" style="width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.95rem;">
+                </div>
+
+                <button type="submit" class="btn submit-order-btn" style="margin-top: 10px;">Voeg ontwerpaanvraag toe aan winkelmand &rarr;</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>Vragen of maatwerk? Mail naar <a href="mailto:minimakers3dprint@gmail.com">minimakers3dprint@gmail.com</a></p>
+            <p class="copyright">&copy; 2026 Minimakers. Alle rechten voorbehouden.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('custom-request-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const desc = document.getElementById('custom-desc').value;
+            const dim = document.getElementById('custom-dim').value || 'Niet opgegeven';
+            const color = document.getElementById('custom-color').value;
+            const link = document.getElementById('custom-link').value || 'Geen link';
+
+            const customItem = {
+                id: 'custom-' + Date.now(),
+                name: 'Eigen Ontwerpaanvraag',
+                price: 'Prijs In Overleg',
+                image: 'assets/logo.svg',
+                color: `Kleur: ${color} | Afmeting: ${dim} | Info: ${desc} | Link: ${link}`,
+                quantity: 1,
+                isCustom: true
+            };
+
+            let cart = JSON.parse(localStorage.getItem('minimakers_cart') || '[]');
+            cart.push(customItem);
+            localStorage.setItem('minimakers_cart', JSON.stringify(cart));
+
+            alert('Je eigen ontwerpaanvraag is toegevoegd aan je winkelmand! Je kunt nu verder winkelen of afrekenen.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
