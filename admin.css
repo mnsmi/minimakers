@@ -420,20 +420,73 @@ body.modal-open { overflow:hidden; }
     flex-shrink: 0;
 }
 
-/* Home quick grid */
+/* ========================================
+   MATERIAL ICONS
+======================================== */
+
+.material-icons {
+    font-family: 'Material Icons' !important;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   SIDEBAR ICONS
+======================================== */
+
+.sidebar-nav .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar-nav .nav-item .material-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    font-size: 22px !important;
+}
+
+.sidebar-nav .nav-item > span:not(.material-icons) {
+    flex: 1;
+    text-align: left;
+}
+
+/* ========================================
+   HOME QUICK GRID ICONS
+======================================== */
+
 .quick .ico {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     color: #10b981;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    font-size: 36px;
 }
 
 .quick .ico .material-icons {
-    font-size: 36px;
-    width: 40px;
-    height: 40px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 36px !important;
+    line-height: 1;
 }
