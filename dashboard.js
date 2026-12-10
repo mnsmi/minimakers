@@ -1,27 +1,111 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const titles={home:['Home','Welkom bij je webshopbeheer'],analyse:['Analyse','Bestellingen en omzet analyseren'],reviews:['Reviews','Klantbeoordelingen bekijken'],producten:['Productbeheer','Producten van de webshop beheren'],instellingen:['Firebase instellingen','Authenticatie en database configureren'],contact:['Contact opnemen','Stuur een bericht naar ICT']};
-function go(v){$$('[id^="v-"]').forEach(x=>x.hidden=true);$('#v-'+v).hidden=false;$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#pageTitle').textContent=titles[v][0];$('#pageSub').textContent=titles[v][1];$('#sidebar').classList.remove('open');$('#sidebarOverlay').classList.remove('show');if(v==='reviews')loadReviews();}
-$$('.nav-item').forEach(b=>b.onclick=()=>go(b.dataset.view));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('#menuToggle').onclick=()=>$('#sidebar').classList.toggle('open');$('#sidebarOverlay').onclick=()=>$('#sidebar').classList.remove('open');
-let auth=null,db=null;
-if(window.firebase&&window.MINIMAKERS_FIREBASE_CONFIG&&window.MINIMAKERS_FIREBASE_CONFIG.apiKey){try{firebase.initializeApp(window.MINIMAKERS_FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u){$('#login-screen').hidden=true;$('#app').classList.add('ready');$('#userName').textContent=u.displayName||'Admin';$('#userEmail').textContent=u.email||'';}else{$('#app').classList.remove('ready');$('#login-screen').hidden=false;}});}catch(e){$('#loginError').textContent='Firebase-configuratie fout: '+e.message;}}else{$('#loginError').textContent='Firebase-configuratie ontbreekt. Vul de gegevens in via Firebase instellingen, download firebase-config.js en plaats dit naast dashboard.html. Herlaad daarna.';}
-$('#loginForm').onsubmit=async e=>{e.preventDefault();if(!auth){$('#loginError').textContent='Firebase is niet ingesteld.';return;}try{await auth.signInWithEmailAndPassword($('#loginEmail').value.trim(),$('#loginPass').value);$('#loginError').textContent='';}catch(err){$('#loginError').textContent=err.message;}};
-$('#logoutBtn').onclick=()=>auth?.signOut();
-function downloadFirebaseConfig(){
- const config={};
- // Gebruik per veld de laatst ingevulde waarde; lege dubbele velden overschrijven niets.
- $$('[data-key]').forEach(input=>{const value=input.value.trim();if(value)config[input.dataset.key]=value;});
- const required=['apiKey','authDomain','projectId','appId'];
- const missing=required.filter(key=>!config[key]);
- if(missing.length){const message='Vul eerst deze verplichte velden in: '+missing.join(', ')+'.';const status=$('#firebaseStatus');if(status)status.textContent=message;$('#loginError').textContent=message;return;}
- const source='window.MINIMAKERS_FIREBASE_CONFIG = '+JSON.stringify(config,null,2)+';\n';
- const url=URL.createObjectURL(new Blob([source],{type:'text/javascript;charset=utf-8'}));
- const link=document.createElement('a');link.href=url;link.download='firebase-config.js';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- const message='firebase-config.js is gedownload. Upload dit bestand naar dezelfde map als dashboard.html en reviews.html en herlaad daarna de website.';
- if($('#firebaseStatus'))$('#firebaseStatus').textContent=message;
- if($('#loginError'))$('#loginError').textContent=message;
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+const titles = {
+    home: ['Home', 'Welkom bij je webshopbeheer'],
+    analyse: ['Analyse', 'Bestellingen en omzet analyseren'],
+    reviews: ['Reviews', 'Klantbeoordelingen bekijken'],
+    producten: ['Productbeheer', 'Producten van de webshop beheren'],
+    instellingen: ['Firebase instellingen', 'Authenticatie en database configureren'],
+    contact: ['Contact opnemen', 'Stuur een bericht naar ICT']
+};
+
+function go(view) {
+    const target = $('#v-' + view);
+    if (!target || !titles[view]) return;
+    $$('[id^="v-"]').forEach(section => { section.hidden = true; });
+    target.hidden = false;
+    $$('.nav-item').forEach(button => button.classList.toggle('active', button.dataset.view === view));
+    $('#pageTitle').textContent = titles[view][0];
+    $('#pageSub').textContent = titles[view][1];
+    $('#sidebar').classList.remove('open');
+    $('#sidebarOverlay').classList.remove('show');
+    if (view === 'reviews') loadReviews();
 }
-$('#downloadFirebase')?.addEventListener('click',downloadFirebaseConfig);
-$('#downloadFirebaseLogin')?.addEventListener('click',downloadFirebaseConfig);
+
+$$('.nav-item').forEach(button => button.addEventListener('click', () => go(button.dataset.view)));
+$$('[data-go]').forEach(button => button.addEventListener('click', () => go(button.dataset.go)));
+$('#menuToggle')?.addEventListener('click', () => {
+    $('#sidebar').classList.toggle('open');
+    $('#sidebarOverlay').classList.toggle('show', $('#sidebar').classList.contains('open'));
+});
+$('#sidebarOverlay')?.addEventListener('click', () => {
+    $('#sidebar').classList.remove('open');
+    $('#sidebarOverlay').classList.remove('show');
+});
+
+let auth = null;
+let db = null;
+
+function showFirebaseError(message) {
+    const error = $('#loginError');
+    if (error) error.textContent = message;
+}
+
+if (window.firebase && window.MINIMAKERS_FIREBASE_CONFIG?.apiKey) {
+    try {
+        if (!firebase.apps.length) firebase.initializeApp(window.MINIMAKERS_FIREBASE_CONFIG);
+        auth = firebase.auth();
+        db = firebase.firestore();
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                $('#login-screen').hidden = true;
+                $('#app').classList.add('ready');
+                $('#userName').textContent = user.displayName || 'Admin';
+                $('#userEmail').textContent = user.email || '';
+                loadQuicklinks();
+            } else {
+                $('#app').classList.remove('ready');
+                $('#login-screen').hidden = false;
+                $('#userName').textContent = 'Admin';
+                $('#userEmail').textContent = '';
+                $('#quickGrid')?.querySelectorAll('.custom-quick').forEach(card => card.remove());
+            }
+        }, error => {
+            console.error('Firebase-authenticatiecontrole mislukt:', error);
+            showFirebaseError('Inloggen controleren is mislukt. Herlaad de pagina of probeer opnieuw.');
+        });
+    } catch (error) {
+        console.error('Firebase initialiseren mislukt:', error);
+        showFirebaseError('Firebase-configuratiefout: ' + error.message);
+    }
+} else {
+    showFirebaseError('Firebase-configuratie ontbreekt. Plaats firebase-config.js naast dashboard.html en controleer of dit bestand de MINIMAKERS_FIREBASE_CONFIG bevat.');
+}
+
+$('#loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!auth) {
+        showFirebaseError('Firebase is nog niet ingesteld. Controleer firebase-config.js.');
+        return;
+    }
+    const button = $('#loginForm button[type="submit"], #loginForm button:not([type])');
+    if (button) button.disabled = true;
+    showFirebaseError('');
+    try {
+        await auth.signInWithEmailAndPassword($('#loginEmail').value.trim(), $('#loginPass').value);
+        $('#loginPass').value = '';
+    } catch (error) {
+        console.error('Inloggen mislukt:', error);
+        const messages = {
+            'auth/invalid-credential': 'E-mailadres of wachtwoord is onjuist.',
+            'auth/user-not-found': 'Dit account bestaat niet.',
+            'auth/wrong-password': 'E-mailadres of wachtwoord is onjuist.',
+            'auth/too-many-requests': 'Te veel inlogpogingen. Wacht even en probeer opnieuw.'
+        };
+        showFirebaseError(messages[error.code] || 'Inloggen mislukt: ' + error.message);
+    } finally {
+        if (button) button.disabled = false;
+    }
+});
+
+$('#logoutBtn').addEventListener('click', async () => {
+    if (!auth) return;
+    try { await auth.signOut(); }
+    catch (error) { showFirebaseError('Uitloggen mislukt: ' + error.message); }
+});
+
 // Original CSV analysis logic from the supplied dashboard, retained.
 /* ========== CSV / DASHBOARD LOGIC (preserved) ========== */
 const P = { dag: { n: 30, text: '30 dagen' }, week: { n: 12, text: '12 weken' }, maand: { n: 12, text: '12 maanden' }, jaar: { n: 5, text: '5 jaar' } };
@@ -416,7 +500,7 @@ $('#refreshReviews').addEventListener('click',loadReviews);
  function renderSummary(){
   const cards=state.products, variants=cards.filter(p=>p.variants.length).length, images=cards.filter(p=>p.image).length;
   const kpis=[['inventory_2',cards.length,'Producten'],['category',state.categories.length,'Categorieën'],['image',images,'Met afbeelding'],['tune',variants,'Met varianten']];
-  $p('#productKpis').innerHTML=kpis.map(([ico,n,label])=>`<div class="product-kpi"><i class="material-icons">${ico}</i><strong>${n}</strong><span>${label}</span></div>`).join('');
+  $p('#productKpis').innerHTML=kpis.map(([ico,n,label])=>`<div class="product-kpi"><span class="material-symbols-outlined">${ico}</span><strong>${n}</strong><span>${label}</span></div>`).join('');
   $p('#analysisSummary').hidden=false;
   $p('#analysisSummary').innerHTML=`<strong>Analyse voltooid</strong><span>${cards.length} producten</span><span>${state.categories.length} categorieën</span><span>${images} afbeeldingen</span><span>${variants} met varianten</span>`;
   $p('#productCount').textContent=`${cards.length} producten herkend in ${state.fileName}`;
@@ -447,7 +531,7 @@ $('#refreshReviews').addEventListener('click',loadReviews);
  }
  function actionButton(label,action,icon,kind=''){
   const b=document.createElement('button');b.type='button';b.className='table-action '+kind;b.dataset.productAction=action;b.title=label;b.setAttribute('aria-label',label);
-  const i=document.createElement('i');i.className='material-icons';i.textContent=icon;b.append(i);return b;
+  const i=document.createElement('span');i.className='material-symbols-outlined';i.textContent=icon;b.append(i);return b;
  }
  function renderProductList(){
   if(!state.doc)return;
@@ -502,7 +586,7 @@ $('#refreshReviews').addEventListener('click',loadReviews);
   other.forEach(n=>grid.append(n));
  }
  function markDirty(){
-  state.dirty=true;$p('#autosaveStatus').innerHTML='<i class="material-icons">edit</i> Niet-opgeslagen wijzigingen';
+  state.dirty=true;$p('#autosaveStatus').innerHTML='<span class="material-symbols-outlined">edit</span> Niet-opgeslagen wijzigingen';
   clearTimeout(state.autosaveTimer);state.autosaveTimer=setTimeout(saveLocal,500);
  }
  function snapshot(){
@@ -595,7 +679,7 @@ $('#refreshReviews').addEventListener('click',loadReviews);
     const value=document.createElement('input');value.value=option.value;value.placeholder='Optiewaarde';value.addEventListener('input',()=>{option.value=value.value;option.label=value.value;updatePreview();});
     const label=document.createElement('input');label.value=option.label||option.value;label.placeholder='Weergavenaam';label.addEventListener('input',()=>{option.label=label.value;updatePreview();});
     const def=document.createElement('input');def.type='radio';def.name='variant-default-'+index;def.checked=(group.defaultValue||group.options?.[0]?.value)===option.value;def.title='Standaardwaarde';def.addEventListener('change',()=>group.defaultValue=option.value);
-    const rm=document.createElement('button');rm.type='button';rm.className='icon-button';rm.innerHTML='<i class="material-icons">close</i>';rm.addEventListener('click',()=>{group.options.splice(oi,1);if(group.defaultValue===option.value)group.defaultValue=group.options[0]?.value||'';renderVariantGroups();});
+    const rm=document.createElement('button');rm.type='button';rm.className='icon-button';rm.innerHTML='<span class="material-symbols-outlined">close</span>';rm.addEventListener('click',()=>{group.options.splice(oi,1);if(group.defaultValue===option.value)group.defaultValue=group.options[0]?.value||'';renderVariantGroups();});
     row.append(value,label,def,rm);options.append(row);
    });
    const controls=document.createElement('div');controls.className='variant-group-controls';
@@ -740,8 +824,8 @@ $('#refreshReviews').addEventListener('click',loadReviews);
    const name=document.createElement('strong');name.textContent=state.categoryLabels[cat]||cat;
    const count=document.createElement('span');count.textContent=state.products.filter(p=>p.category===cat).length+' producten';
    const up=document.createElement('button');up.className='icon-button';up.type='button';up.textContent='↑';up.title='Omhoog';up.disabled=index===0;up.addEventListener('click',()=>{const [x]=state.categoryOrder.splice(index,1);state.categoryOrder.splice(index-1,0,x);state.categories=[...state.categoryOrder];pushHistory();rebuildCategoryHeaders();renderManagers();markDirty();});
-   const edit=document.createElement('button');edit.className='icon-button';edit.type='button';edit.innerHTML='<i class="material-icons">edit</i>';edit.addEventListener('click',()=>openManager('category',cat));
-   const del=document.createElement('button');del.className='icon-button danger';del.type='button';del.innerHTML='<i class="material-icons">delete</i>';del.addEventListener('click',()=>removeCategory(cat));
+   const edit=document.createElement('button');edit.className='icon-button';edit.type='button';edit.innerHTML='<span class="material-symbols-outlined">edit</span>';edit.addEventListener('click',()=>openManager('category',cat));
+   const del=document.createElement('button');del.className='icon-button danger';del.type='button';del.innerHTML='<span class="material-symbols-outlined">delete</span>';del.addEventListener('click',()=>removeCategory(cat));
    row.draggable=true;row.dataset.category=cat;
    row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',cat);row.classList.add('dragging');});
    row.addEventListener('dragend',()=>row.classList.remove('dragging'));
@@ -756,9 +840,9 @@ $('#refreshReviews').addEventListener('click',loadReviews);
    const name=document.createElement('strong');name.textContent=color.name;
    const hex=document.createElement('small');hex.textContent=color.hex;
    const up=document.createElement('button');up.type='button';up.className='icon-button';up.textContent='↑';up.title='Omhoog';up.disabled=index===0;up.addEventListener('click',()=>{pushHistory();const [item]=state.filament.splice(index,1);state.filament.splice(index-1,0,item);renderManagers();markDirty();});
-   const edit=document.createElement('button');edit.type='button';edit.className='icon-button';edit.innerHTML='<i class="material-icons">edit</i>';edit.addEventListener('click',()=>openManager('filament',index));
-   const duplicate=document.createElement('button');duplicate.type='button';duplicate.className='icon-button';duplicate.innerHTML='<i class="material-icons">content_copy</i>';duplicate.title='Dupliceren';duplicate.addEventListener('click',()=>{pushHistory();state.filament.splice(index+1,0,{...color,name:color.name+' kopie'});renderManagers();markDirty();});
-   const del=document.createElement('button');del.type='button';del.className='icon-button danger';del.innerHTML='<i class="material-icons">delete</i>';del.addEventListener('click',()=>{if(!confirm(`Filamentkleur “${color.name}” verwijderen uit de beheerlijst? Bestaande productopties blijven behouden.`))return;pushHistory();state.filament.splice(index,1);renderManagers();markDirty();});
+   const edit=document.createElement('button');edit.type='button';edit.className='icon-button';edit.innerHTML='<span class="material-symbols-outlined">edit</span>';edit.addEventListener('click',()=>openManager('filament',index));
+   const duplicate=document.createElement('button');duplicate.type='button';duplicate.className='icon-button';duplicate.innerHTML='<span class="material-symbols-outlined">content_copy</span>';duplicate.title='Dupliceren';duplicate.addEventListener('click',()=>{pushHistory();state.filament.splice(index+1,0,{...color,name:color.name+' kopie'});renderManagers();markDirty();});
+   const del=document.createElement('button');del.type='button';del.className='icon-button danger';del.innerHTML='<span class="material-symbols-outlined">delete</span>';del.addEventListener('click',()=>{if(!confirm(`Filamentkleur “${color.name}” verwijderen uit de beheerlijst? Bestaande productopties blijven behouden.`))return;pushHistory();state.filament.splice(index,1);renderManagers();markDirty();});
    row.append(swatch,name,hex,up,edit,duplicate,del);colors.append(row);
   });
  }
@@ -829,8 +913,8 @@ $('#refreshReviews').addEventListener('click',loadReviews);
   if(!state.doc)return;
   try{
    await idbSet('draft',{html:state.doc.documentElement.outerHTML,originalHtml:state.originalHtml,fileName:state.fileName,assets:state.assets,categories:state.categories,labels:state.categoryLabels,order:state.categoryOrder,filament:state.filament,savedAt:Date.now()});
-   state.dirty=false;$p('#autosaveStatus').innerHTML='<i class="material-icons">check_circle</i> Lokaal opgeslagen';
-  }catch(error){$p('#autosaveStatus').innerHTML='<i class="material-icons">error</i> Opslaan mislukt';$p('#productStatus').textContent='Lokaal opslaan mislukt: '+error.message;}
+   state.dirty=false;$p('#autosaveStatus').innerHTML='<span class="material-symbols-outlined">check_circle</span> Lokaal opgeslagen';
+  }catch(error){$p('#autosaveStatus').innerHTML='<span class="material-symbols-outlined">error</span> Opslaan mislukt';$p('#productStatus').textContent='Lokaal opslaan mislukt: '+error.message;}
  }
  async function restoreDraft(){
   try{
@@ -980,3 +1064,197 @@ if(contactForm){contactForm.addEventListener('submit',async event=>{
  }catch(error){status.textContent='Verzenden mislukt: '+error.message+'. Probeer het later opnieuw.';}
  finally{button.disabled=false;button.textContent=original;}
 });}
+
+
+/* =====================================
+   EIGEN SNELKOPPELINGEN
+===================================== */
+
+let editingQuicklinkId = null;
+
+const quicklinkCollection = () =>
+    db.collection('dashboardShortcuts');
+
+function openQuicklink(data = null, id = null) {
+    editingQuicklinkId = id;
+
+    const form = $('#quicklinkForm');
+    form.reset();
+
+    $('#quicklinkTitle').textContent =
+        id ? 'Snelkoppeling bewerken' : 'Snelkoppeling toevoegen';
+
+    $('#quicklinkName').value = data?.name || '';
+    $('#quicklinkUrl').value = data?.url || '';
+    $('#quicklinkDescription').value = data?.description || '';
+    $('#quicklinkImage').value = data?.imageUrl || '';
+    $('#quicklinkIcon').value = data?.icon || 'link';
+
+    $('#deleteQuicklink').hidden = !id;
+    $('#quicklinkModal').hidden = false;
+
+    document.body.classList.add('modal-open');
+}
+
+function closeQuicklink() {
+    $('#quicklinkModal').hidden = true;
+    document.body.classList.remove('modal-open');
+    editingQuicklinkId = null;
+}
+
+$$('[data-close-quicklink]').forEach(button => {
+    button.addEventListener('click', closeQuicklink);
+});
+
+$('#addQuicklink').addEventListener('click', () => {
+    openQuicklink();
+});
+
+async function loadQuicklinks() {
+    const grid = $('#quickGrid');
+
+    grid.querySelectorAll('.custom-quick')
+        .forEach(card => card.remove());
+
+    if (!db || !auth?.currentUser) return;
+
+    try {
+        const snapshot = await quicklinkCollection()
+            .orderBy('createdAt', 'asc')
+            .get();
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+
+            const card = document.createElement('article');
+            card.className = 'quick custom-quick';
+
+            const link = document.createElement('a');
+            link.className = 'custom-quick-main';
+            link.href = data.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+
+            const visual = document.createElement('div');
+            visual.className = 'ico';
+
+            if (data.imageUrl) {
+                const img = document.createElement('img');
+                img.src = data.imageUrl;
+                img.alt = '';
+                img.loading = 'lazy';
+                visual.append(img);
+            } else {
+                const icon = document.createElement('span');
+                icon.className = 'material-symbols-outlined';
+                icon.textContent = data.icon || 'link';
+                visual.append(icon);
+            }
+
+            const name = document.createElement('b');
+            name.textContent = data.name;
+
+            const description = document.createElement('span');
+            description.textContent = data.description || 'Eigen snelkoppeling';
+
+            link.append(visual, name, description);
+
+            const edit = document.createElement('button');
+            edit.type = 'button';
+            edit.className = 'quick-edit';
+            edit.title = 'Bewerken';
+            edit.setAttribute('aria-label', 'Snelkoppeling bewerken');
+
+            const editIcon = document.createElement('span');
+            editIcon.className = 'material-symbols-outlined';
+            editIcon.textContent = 'edit';
+
+            edit.append(editIcon);
+
+            edit.addEventListener('click', () => {
+                openQuicklink(data, doc.id);
+            });
+
+            card.append(link, edit);
+            grid.append(card);
+        });
+
+    } catch (error) {
+        console.error('Snelkoppelingen laden mislukt:', error);
+    }
+}
+
+$('#quicklinkForm').addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!auth?.currentUser || !db) return;
+
+    const name = $('#quicklinkName').value.trim();
+    const url = $('#quicklinkUrl').value.trim();
+    const description = $('#quicklinkDescription').value.trim();
+    const imageUrl = $('#quicklinkImage').value.trim();
+    const icon = $('#quicklinkIcon').value.trim() || 'link';
+
+    try {
+        const parsedUrl = new URL(url);
+
+        if (parsedUrl.protocol !== 'https:') {
+            throw new Error('Gebruik een veilige HTTPS-link.');
+        }
+
+        if (imageUrl && new URL(imageUrl).protocol !== 'https:') {
+            throw new Error('De afbeeldingslink moet HTTPS gebruiken.');
+        }
+
+        if (!/^[a-z0-9_]+$/.test(icon)) {
+            throw new Error('Ongeldige Material Symbols-icoonnaam.');
+        }
+
+        const payload = {
+            name,
+            url,
+            description,
+            imageUrl,
+            icon,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        if (editingQuicklinkId) {
+            await quicklinkCollection()
+                .doc(editingQuicklinkId)
+                .update(payload);
+        } else {
+            await quicklinkCollection().add({
+                ...payload,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+        }
+
+        closeQuicklink();
+        await loadQuicklinks();
+
+    } catch (error) {
+        alert('Opslaan mislukt: ' + error.message);
+    }
+});
+
+$('#deleteQuicklink').addEventListener('click', async () => {
+    if (!editingQuicklinkId) return;
+
+    if (!confirm('Weet je zeker dat je deze snelkoppeling wilt verwijderen?')) {
+        return;
+    }
+
+    try {
+        await quicklinkCollection()
+            .doc(editingQuicklinkId)
+            .delete();
+
+        closeQuicklink();
+        await loadQuicklinks();
+
+    } catch (error) {
+        alert('Verwijderen mislukt: ' + error.message);
+    }
+});
+

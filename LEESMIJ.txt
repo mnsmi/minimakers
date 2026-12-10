@@ -1,0 +1,16 @@
+MINIMAKERS DASHBOARD — INSTALLATIE
+
+Bestanden:
+- dashboard.html
+- admin.css
+- dashboard.js
+
+BELANGRIJK:
+1. Laat je bestaande firebase-config.js staan en plaats die in dezelfde map als dashboard.html.
+2. De HTML laadt Firebase compat SDK en verwacht window.MINIMAKERS_FIREBASE_CONFIG in firebase-config.js.
+3. Beide bestaande Firebase Authentication-accounts kunnen inloggen. Er is bewust geen e-mailadres-allowlist in de browsercode.
+4. Firestore Security Rules blijven de echte beveiligingslaag. Zet regels zo dat dashboardcollecties alleen toegankelijk zijn als request.auth != null.
+5. Schakel publieke accountregistratie uit (gebruik Firebase Console om alleen de bestaande twee accounts te beheren).
+6. Upload deze drie bestanden naar dezelfde map als de bestaande firebase-config.js. Bewaar eerst een back-up van de huidige bestanden.
+
+De CSV-analyse, reviews en producteditor zijn meegenomen uit de aangeleverde dashboard.js. De nieuwe gedeelde snelkoppelingen gebruiken de Firestore-collectie dashboardShortcuts.
